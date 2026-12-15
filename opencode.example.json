@@ -1,0 +1,60 @@
+{
+  "provider": {
+    "example-provider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Example Provider",
+      "options": {
+        "baseURL": "https://example.invalid/v1",
+        "apiKey": "{env:EXAMPLE_API_KEY}"
+      },
+      "models": {
+        "example-model": {
+          "name": "example-model",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "example-review-provider": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Example Review Provider",
+      "options": {
+        "baseURL": "https://example.invalid/v1",
+        "apiKey": "{env:EXAMPLE_REVIEW_API_KEY}"
+      },
+      "models": {
+        "example-review-model": {
+          "name": "example-review-model"
+        }
+      }
+    }
+  },
+  "agents": {
+    "plan": {
+      "mode": "primary",
+      "model": "provider/model#variant",
+      "system": "Пример системного промпта для роли plan."
+    },
+    "worker": {
+      "mode": "subagent",
+      "model": "provider/model#variant",
+      "system": "Пример системного промпта для роли worker."
+    },
+    "reviewer": {
+      "mode": "subagent",
+      "model": "provider/model#variant",
+      "system": "Пример системного промпта для роли reviewer."
+    }
+  },
+  "mcp": {
+    "example": {
+      "type": "local",
+      "command": [
+        "example-mcp-server"
+      ],
+      "enabled": false
+    }
+  }
+}

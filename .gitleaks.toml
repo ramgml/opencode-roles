@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Фиктивные значения и плейсхолдеры в примерах документации"
+paths = [
+  '''(^|/)README\.md$''',
+  '''(^|/)opencode\.example\.json$''',
+]
+regexes = [
+  '''\{env:[A-Za-z0-9_]+\}''',
+  '''https://example\.invalid(?:/|$)''',
+]

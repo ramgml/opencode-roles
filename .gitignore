@@ -1,0 +1,6 @@
+.env
+.env.*
+secrets/
+opencode.json
+*.log
+.DS_Store
